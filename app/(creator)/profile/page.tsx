@@ -3,6 +3,7 @@
 import { Banknote, Plus, User } from "lucide-react";
 import { useState } from "react";
 import { type BankAccount, type Profile } from "@/lib/profile";
+import { readSignature } from "@/lib/signature-image";
 import { FormSection } from "../../components/form-section";
 import { CloudProfile } from "../../components/cloud-profile";
 import { UsernameField } from "../../components/username-field";
@@ -42,6 +43,18 @@ function ProfileForm({ profile, saveProfile }: {
     const id = crypto.randomUUID();
     setDraft(current => ({ ...current, bankAccounts: [...current.bankAccounts, { id, label: "", bankName: "", accountHolder: "", accountNumber: "", ifscOrSwift: "", upiId: "" }] }));
     setExpandedAccounts(current => new Set(current).add(id));
+  }
+
+  async function handleSignatureFile(file: File | undefined) {
+    if (!file) return;
+    if (!/^image\/(png|jpeg)$/.test(file.type)) { setError("Signature must be a PNG or JPEG image."); return; }
+    try {
+      const signatureImage = await readSignature(file);
+      setError("");
+      setDraft(current => ({ ...current, signatureImage }));
+    } catch {
+      setError("Couldn't read that image. Try another file.");
+    }
   }
 
   async function handleSave() {
@@ -105,6 +118,17 @@ function ProfileForm({ profile, saveProfile }: {
                 <label className="text-xs text-[#405579]">Address
                   <textarea rows={2} maxLength={300} value={draft.senderAddress ?? ""} onChange={(event) => setDraft(current => ({ ...current, senderAddress: event.target.value }))} className={inputClass} />
                 </label>
+              </div>
+              <div className="text-xs text-[#405579]">Signature (Optional)
+                <div className="mt-1 flex items-center gap-3">
+                  {draft.signatureImage && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={draft.signatureImage} alt="Signature" className="h-12 rounded border border-slate-200 bg-white object-contain p-1" />
+                  )}
+                  <input type="file" accept="image/png,image/jpeg" aria-label="Upload signature" onChange={(event) => { void handleSignatureFile(event.target.files?.[0]); event.target.value = ""; }} className="block text-xs file:mr-3 file:cursor-pointer file:rounded-lg file:border file:border-slate-200 file:bg-white file:px-3 file:py-1.5 file:text-xs" />
+                  {draft.signatureImage && <button type="button" onClick={() => setDraft(current => ({ ...current, signatureImage: null }))} className="cursor-pointer text-red-600 hover:underline">Remove</button>}
+                </div>
+                <span className="mt-1 block text-[#53668e]">Added to every new invoice. PNG or JPEG, ideally on a white or transparent background.</span>
               </div>
             </div>
           </FormSection>

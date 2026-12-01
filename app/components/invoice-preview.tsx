@@ -91,6 +91,14 @@ export function InvoicePreview({ invoice }: { invoice: Invoice }) {
         <p className="font-bold">Notes</p>
         <p className="mt-1 whitespace-pre-line text-[#53668e]">{invoice.notes}</p>
       </div>}
+
+      {invoice.signatureImage && <div className="relative mt-8 flex justify-end">
+        <div className="w-48 text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={invoice.signatureImage} alt="Signature" className="mx-auto h-14 max-w-full object-contain" />
+          <p className="mt-1 border-t border-[#53668e] pt-1 text-xs text-[#53668e]">{invoice.senderName}</p>
+        </div>
+      </div>}
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { isSignatureImage } from "./signature-image";
+
 export type BankAccount = {
   id: string;
   label: string;
@@ -26,6 +28,8 @@ export type Profile = {
   senderEmail?: string;
   senderAddress?: string;
   bankAccounts: BankAccount[];
+  // PNG/JPEG data URL, copied onto every new invoice.
+  signatureImage?: string | null;
   // Set by the database trigger on every save.
   updated_at?: string;
 };
@@ -38,5 +42,6 @@ export function isProfile(value: unknown): value is Profile {
     && typeof profile.senderName === "string" && profile.senderName.length <= 120
     && (profile.senderEmail === undefined || (typeof profile.senderEmail === "string" && profile.senderEmail.length <= 254))
     && (profile.senderAddress === undefined || (typeof profile.senderAddress === "string" && profile.senderAddress.length <= 300))
+    && (profile.signatureImage == null || isSignatureImage(profile.signatureImage))
     && isBankAccounts(profile.bankAccounts);
 }

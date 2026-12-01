@@ -58,3 +58,7 @@ Run these migrations in order after the earlier ones:
 - `202610220001_multi_role_accounts.sql`
 
 Signing up as a manager also creates the agency's first workspace (named during signup) and adds the new account as its `owner`.
+
+## Invoice signature
+
+Run `202612010001_add_invoice_signature.sql` to add an optional `signatureImage` column (PNG/JPEG data URL, max 300,000 characters) to `profile` and `invoices`. Upload the signature once on the Profile page; every new invoice copies it into its own `signatureImage`, so saved invoices and their PDFs keep the signature they were created with.

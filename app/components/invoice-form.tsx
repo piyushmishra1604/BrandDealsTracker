@@ -53,6 +53,7 @@ export function InvoiceForm({ deals, invoices, saveInvoice, profile, dealId, ini
       senderName: profile.senderName,
       senderEmail: profile.senderEmail ?? "",
       senderAddress: profile.senderAddress ?? "",
+      signatureImage: profile.signatureImage ?? null,
       items: prefillDeal ? [{ description: dealItemDescription(prefillDeal), quantity: 1, rate: prefillDeal.amount }] : [{ description: "", quantity: 1, rate: 0 }],
       notes: "Thank you for the collaboration!",
       bankName: firstAccount?.bankName ?? "",

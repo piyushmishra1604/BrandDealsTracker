@@ -1,4 +1,4 @@
-import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
+import { Document, Image, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
 import { type Invoice, invoiceTotal } from "./invoices";
 
 const styles = StyleSheet.create({
@@ -93,6 +93,13 @@ export function InvoicePdfDocument({ invoice }: { invoice: Invoice }) {
         {invoice.notes && <View style={styles.sectionTop}>
           <Text style={styles.bold}>Notes</Text>
           <Text style={[styles.muted, { marginTop: 2 }]}>{invoice.notes}</Text>
+        </View>}
+
+        {invoice.signatureImage && <View style={{ marginTop: 24, alignItems: "flex-end" }} wrap={false}>
+          <Image src={invoice.signatureImage} style={{ height: 50, maxWidth: 180, objectFit: "contain" }} />
+          <View style={{ width: 180, borderTopWidth: 1, borderTopColor: "#53668e", marginTop: 4, paddingTop: 3 }}>
+            <Text style={[styles.muted, { textAlign: "center", fontSize: 9 }]}>{invoice.senderName}</Text>
+          </View>
         </View>}
       </Page>
     </Document>

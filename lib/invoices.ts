@@ -47,6 +47,8 @@ export type Invoice = {
   accountNumber?: string;
   ifscOrSwift?: string;
   upiId?: string;
+  // PNG/JPEG data URL of the sender's signature, shown at the bottom of the invoice.
+  signatureImage?: string | null;
   pdfUrl?: string;
   // Set by the database trigger on every save; shown as the "Last Update" column.
   updated_at?: string;
@@ -81,6 +83,7 @@ export function isInvoice(value: unknown): value is Invoice {
     && (invoice.notes === undefined || (typeof invoice.notes === "string" && invoice.notes.length <= 5000))
     && (["bankName", "accountHolder", "accountNumber", "ifscOrSwift", "upiId"] as const).every(key =>
       invoice[key] === undefined || (typeof invoice[key] === "string" && invoice[key].length <= 120))
+    && (invoice.signatureImage == null || (typeof invoice.signatureImage === "string" && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(invoice.signatureImage) && invoice.signatureImage.length <= 300_000))
     && (invoice.pdfUrl === undefined || (typeof invoice.pdfUrl === "string" && invoice.pdfUrl.length <= 2048));
 }
 
